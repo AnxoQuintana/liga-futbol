@@ -1,0 +1,123 @@
+@startuml liga
+title Modelo 05 - Liga de fútbol\n(nivel avanzado)
+
+skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor<<Entity>> #E0F7FA
+  BorderColor #555555
+}
+hide empty methods
+hide circle
+
+class Competicion <<Entity>> {
+  id : Long [PK]
+  nombre : String [UQ][NN]
+  pais : String [NN]
+}
+
+class Temporada <<Entity>> {
+  id : Long [PK]
+  nombre : String [NN]
+  fechaInicio : LocalDate [NN]
+  fechaFin : LocalDate [NN]
+}
+
+class Estadio <<Entity>> {
+  id : Long [PK]
+  nombre : String [NN]
+  ciudad : String [NN]
+  capacidad : Integer [NN]
+}
+
+class Equipo <<Entity>> {
+  id : Long [PK]
+  nombre : String [UQ][NN]
+  ciudad : String [NN]
+  anioFundacion : Integer
+  escudoUrl : String
+}
+
+class Entrenador <<Entity>> {
+  id : Long [PK]
+  nombre : String [NN]
+  apellidos : String [NN]
+  licencia : String [UQ][NN]
+}
+
+class Jugador <<Entity>> {
+  id : Long [PK]
+  nombre : String [NN]
+  apellidos : String [NN]
+  fechaNacimiento : LocalDate [NN]
+  dorsal : Integer
+  posicion : Posicion [NN]
+  nacionalidad : String
+}
+
+class Partido <<Entity>> {
+  id : Long [PK]
+  jornada : Integer [NN]
+  fechaHora : LocalDateTime [NN]
+  golesLocal : Integer
+  golesVisitante : Integer
+  estado : EstadoPartido [NN]
+}
+
+class Gol <<Entity>> {
+  id : Long [PK]
+  minuto : Integer [NN]
+  dePenalti : boolean [NN]
+  enPropiaPuerta : boolean [NN]
+}
+
+enum Posicion {
+  PORTERO
+  DEFENSA
+  CENTROCAMPISTA
+  DELANTERO
+}
+
+enum EstadoPartido {
+  PROGRAMADO
+  EN_JUEGO
+  FINALIZADO
+  APLAZADO
+}
+
+Competicion "1" -- "0..*" Temporada : se disputa en >
+Temporada "0..*" -- "2..*" Equipo : participan >
+Temporada "1" -- "0..*" Partido : incluye >
+Equipo "0..*" -- "1" Estadio : juega en >
+Equipo "0..1" -- "0..1" Entrenador : dirigido por >
+Equipo "0..1" -- "0..*" Jugador : plantilla >
+
+Partido "0..*" -- "1" Equipo : equipoLocal >
+Partido "0..*" -- "1" Equipo : equipoVisitante >
+
+Partido "1" *-- "0..*" Gol : registra >
+Gol "0..*" -- "1" Jugador : goleador >
+Gol "0..*" -- "0..1" Jugador : asistente >
+Gol "0..*" -- "1" Equipo : equipoBeneficiado >
+
+Jugador ..> Posicion
+Partido ..> EstadoPartido
+
+note right of Partido
+  Dos @ManyToOne hacia Equipo:
+  local_id y visitante_id.
+  En Equipo, si se hace bidireccional,
+  habrá dos listas: partidosLocal
+  y partidosVisitante.
+end note
+
+note bottom of Gol
+  equipoBeneficiado es necesario porque
+  en un gol en propia puerta el goleador
+  pertenece al equipo rival.
+end note
+
+legend right
+  [PK] clave primaria   [UQ] único   [NN] no nulo
+endlegend
+
+@enduml
