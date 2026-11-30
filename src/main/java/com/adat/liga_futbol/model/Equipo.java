@@ -47,9 +47,11 @@ public class Equipo {
     @OneToMany(mappedBy = "equipo")
     private List<Jugador> jugadores;
 
+    // IA
     @OneToMany(mappedBy = "equipo_local")
     private List<Partido> partidos_local;
 
+    // IA
     @OneToMany(mappedBy = "equipo_visitante")
     private List<Partido> partidos_visitante;
 
