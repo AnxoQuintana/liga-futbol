@@ -64,6 +64,14 @@ public class Estadio {
         this.capacidad = capacidad;
     }
 
+    public List<Equipo> getEquipos() {
+        return equipos;
+    }
+
+    public void setEquipos(List<Equipo> equipos) {
+        this.equipos = equipos;
+    }
+
     @Override
     public String toString() {
         return "Estadio [id=" + id + ", nombre=" + nombre + ", ciudad=" + ciudad + ", capacidad=" + capacidad + "]";

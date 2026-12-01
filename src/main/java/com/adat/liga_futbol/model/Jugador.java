@@ -12,9 +12,15 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
+import jakarta.persistence.UniqueConstraint;
 
 @Entity
-@Table(name = "jugadores")
+@Table(
+    name = "jugadores",
+    uniqueConstraints = {
+        @UniqueConstraint(columnNames = { "equipo_id", "dorsal" })
+    }
+)
 public class Jugador {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -116,6 +122,30 @@ public class Jugador {
 
     public void setNacionalidad(String nacionalidad) {
         this.nacionalidad = nacionalidad;
+    }
+
+    public Equipo getEquipo() {
+        return equipo;
+    }
+
+    public void setEquipo(Equipo equipo) {
+        this.equipo = equipo;
+    }
+
+    public List<Gol> getGoles() {
+        return goles;
+    }
+
+    public void setGoles(List<Gol> goles) {
+        this.goles = goles;
+    }
+
+    public List<Gol> getAsistencias() {
+        return asistencias;
+    }
+
+    public void setAsistencias(List<Gol> asistencias) {
+        this.asistencias = asistencias;
     }
 
     @Override

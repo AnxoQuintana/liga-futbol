@@ -102,6 +102,38 @@ public class Partido {
         this.estado = estado;
     }
 
+    public Temporada getTemporada() {
+        return temporada;
+    }
+
+    public void setTemporada(Temporada temporada) {
+        this.temporada = temporada;
+    }
+
+    public Equipo getEquipo_local() {
+        return equipo_local;
+    }
+
+    public void setEquipo_local(Equipo equipo_local) {
+        this.equipo_local = equipo_local;
+    }
+
+    public Equipo getEquipo_visitante() {
+        return equipo_visitante;
+    }
+
+    public void setEquipo_visitante(Equipo equipo_visitante) {
+        this.equipo_visitante = equipo_visitante;
+    }
+
+    public List<Gol> getGoles() {
+        return goles;
+    }
+
+    public void setGoles(List<Gol> goles) {
+        this.goles = goles;
+    }
+
     @Override
     public String toString() {
         return "Partido [id=" + id + ", jornada=" + jornada + ", fechaHora=" + fechaHora + ", golesLocal=" + golesLocal

@@ -62,6 +62,14 @@ public class Entrenador {
         this.licencia = licencia;
     }
 
+    public Equipo getEquipo() {
+        return equipo;
+    }
+
+    public void setEquipo(Equipo equipo) {
+        this.equipo = equipo;
+    }
+
     @Override
     public String toString() {
         return "Entrenador [id=" + id + ", nombre=" + nombre + ", apellidos=" + apellidos + ", licencia=" + licencia

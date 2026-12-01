@@ -8,7 +8,6 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
@@ -32,9 +31,6 @@ public class Equipo {
 
     @Column(name = "escudo_url")
     private String escudoURL;
-
-    @ManyToMany(mappedBy = "equipos")
-    private List<Temporada> temporadas;
 
     @ManyToOne(optional = false)
     @JoinColumn(name = "estadio_id", nullable = false)
@@ -107,6 +103,54 @@ public class Equipo {
 
     public void setEscudoURL(String escudoURL) {
         this.escudoURL = escudoURL;
+    }
+
+    public Estadio getEstadio() {
+        return estadio;
+    }
+
+    public void setEstadio(Estadio estadio) {
+        this.estadio = estadio;
+    }
+
+    public Entrenador getEntrenador() {
+        return entrenador;
+    }
+
+    public void setEntrenador(Entrenador entrenador) {
+        this.entrenador = entrenador;
+    }
+
+    public List<Jugador> getJugadores() {
+        return jugadores;
+    }
+
+    public void setJugadores(List<Jugador> jugadores) {
+        this.jugadores = jugadores;
+    }
+
+    public List<Partido> getPartidosLocal() {
+        return partidos_local;
+    }
+
+    public void setPartidosLocal(List<Partido> partidos_local) {
+        this.partidos_local = partidos_local;
+    }
+
+    public List<Partido> getPartidosVisitante() {
+        return partidos_visitante;
+    }
+
+    public void setPartidosVisitante(List<Partido> partidos_visitante) {
+        this.partidos_visitante = partidos_visitante;
+    }
+
+    public List<Gol> getGoles() {
+        return goles;
+    }
+
+    public void setGoles(List<Gol> goles) {
+        this.goles = goles;
     }
 
     @Override

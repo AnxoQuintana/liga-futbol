@@ -83,6 +83,38 @@ public class Gol {
         this.enPropiaPuerta = enPropiaPuerta;
     }
 
+    public Partido getPartido() {
+        return partido;
+    }
+
+    public void setPartido(Partido partido) {
+        this.partido = partido;
+    }
+
+    public Jugador getGoleador() {
+        return goleador;
+    }
+
+    public void setGoleador(Jugador goleador) {
+        this.goleador = goleador;
+    }
+
+    public Jugador getAsistente() {
+        return asistente;
+    }
+
+    public void setAsistente(Jugador asistente) {
+        this.asistente = asistente;
+    }
+
+    public Equipo getEquipo() {
+        return equipo;
+    }
+
+    public void setEquipo(Equipo equipo) {
+        this.equipo = equipo;
+    }
+
     @Override
     public String toString() {
         return "Gol [id=" + id + ", minuto=" + minuto + ", dePenalti=" + dePenalti + ", enPropiaPuerta="

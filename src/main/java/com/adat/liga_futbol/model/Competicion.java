@@ -53,6 +53,14 @@ public class Competicion {
         this.pais = pais;
     }
 
+    public List<Temporada> getTemporadas() {
+        return temporadas;
+    }
+
+    public void setTemporadas(List<Temporada> temporadas) {
+        this.temporadas = temporadas;
+    }
+
     @Override
     public String toString() {
         return "Competicion [id=" + id + ", nombre=" + nombre + ", pais=" + pais + "]";
