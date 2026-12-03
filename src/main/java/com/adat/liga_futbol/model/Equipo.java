@@ -41,7 +41,7 @@ public class Equipo {
     private Entrenador entrenador;
 
     @OneToMany(mappedBy = "equipo")
-    private List<Jugador> jugadores;
+    private List<Contrato> contratos;
 
     // IA
     @OneToMany(mappedBy = "equipo_local")
@@ -121,12 +121,12 @@ public class Equipo {
         this.entrenador = entrenador;
     }
 
-    public List<Jugador> getJugadores() {
-        return jugadores;
+    public List<Contrato> getContratos() {
+        return contratos;
     }
 
-    public void setJugadores(List<Jugador> jugadores) {
-        this.jugadores = jugadores;
+    public void setContratos(List<Contrato> contratos) {
+        this.contratos = contratos;
     }
 
     public List<Partido> getPartidosLocal() {

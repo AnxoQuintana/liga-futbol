@@ -8,8 +8,6 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
@@ -44,9 +42,8 @@ public class Jugador {
     @Column(name = "nacionalidad", nullable = false)
     private String nacionalidad;
 
-    @ManyToOne(optional = false)
-    @JoinColumn(name = "equipo_id", nullable = false)
-    private Equipo equipo;
+    @OneToMany(mappedBy = "jugador")
+    private List<Contrato> contratos;
 
     @OneToMany(mappedBy = "goleador")
     private List<Gol> goles;
@@ -124,12 +121,12 @@ public class Jugador {
         this.nacionalidad = nacionalidad;
     }
 
-    public Equipo getEquipo() {
-        return equipo;
+    public List<Contrato> getContratos() {
+        return contratos;
     }
 
-    public void setEquipo(Equipo equipo) {
-        this.equipo = equipo;
+    public void setContrato(List<Contrato> contrato) {
+        this.contratos = contrato;
     }
 
     public List<Gol> getGoles() {
