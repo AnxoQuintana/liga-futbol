@@ -80,4 +80,10 @@ public interface PartidoRepository extends JpaRepository<Partido, Long> {
         @Param("temporadaId") Long temporadaId,
         @Param("estadoFinalizado") EstadoPartido estadoFinalizado
     );
+
+    @Query("SELECT COUNT(p) > 0 FROM Partido p WHERE p.temporada.id = :temporadaId")
+    boolean hayPartidosEnTemporada(@Param("temporadaId") Long temporadaId);
+
+    @Query("SELECT p FROM Partido p WHERE p.temporada.id = :temporadaId ORDER BY p.jornada ASC, p.id ASC")
+    List<Partido> findCalendarioPorTemporada(@Param("temporadaId") Long temporadaId);
 }
