@@ -33,29 +33,28 @@ public interface PartidoRepository extends JpaRepository<Partido, Long> {
      * sus resultados en una única fila con los totales sumados.
      */
     @Query("""
-        SELECT new com.adat.liga_futbol.dto.EstadisticasEquipo(
-            p.equipo_local.id,
-            p.equipo_local.nombre,
-            SUM(CASE WHEN p.golesLocal > p.golesVisitante THEN 1L ELSE 0L END),
-            SUM(CASE WHEN p.golesLocal = p.golesVisitante THEN 1L ELSE 0L END),
-            SUM(CASE WHEN p.golesLocal < p.golesVisitante THEN 1L ELSE 0L END),
-            SUM(CAST(p.golesLocal AS long)),
-            SUM(CAST(p.golesVisitante AS long)),
-            SUM(CASE
-                WHEN p.golesLocal > p.golesVisitante THEN 3L
-                WHEN p.golesLocal = p.golesVisitante THEN 1L
-                ELSE 0L
-            END)
-        )
-        FROM Partido p
-        WHERE p.temporada.id = :temporadaId
-            AND p.estado = :estadoFinalizado
-        GROUP BY p.equipo_local.id, p.equipo_local.nombre
-    """)
+                SELECT new com.adat.liga_futbol.dto.EstadisticasEquipo(
+                    p.equipo_local.id,
+                    p.equipo_local.nombre,
+                    SUM(CASE WHEN p.golesLocal > p.golesVisitante THEN 1L ELSE 0L END),
+                    SUM(CASE WHEN p.golesLocal = p.golesVisitante THEN 1L ELSE 0L END),
+                    SUM(CASE WHEN p.golesLocal < p.golesVisitante THEN 1L ELSE 0L END),
+                    SUM(CAST(p.golesLocal AS long)),
+                    SUM(CAST(p.golesVisitante AS long)),
+                    SUM(CASE
+                        WHEN p.golesLocal > p.golesVisitante THEN 3L
+                        WHEN p.golesLocal = p.golesVisitante THEN 1L
+                        ELSE 0L
+                    END)
+                )
+                FROM Partido p
+                WHERE p.temporada.id = :temporadaId
+                  AND p.estado = :estadoFinalizado
+                GROUP BY p.equipo_local.id, p.equipo_local.nombre
+            """)
     List<EstadisticasEquipo> getEstadisticasLocal(
-        @Param("temporadaId") Long temporadaId,
-        @Param("estadoFinalizado") EstadoPartido estadoFinalizado
-    );
+            @Param("temporadaId") Long temporadaId,
+            @Param("estadoFinalizado") EstadoPartido estadoFinalizado);
 
     @Query("""
         SELECT new com.adat.liga_futbol.dto.EstadisticasEquipo(
@@ -66,10 +65,10 @@ public interface PartidoRepository extends JpaRepository<Partido, Long> {
             SUM(CASE WHEN p.golesVisitante < p.golesLocal THEN 1L ELSE 0L END),
             SUM(CAST(p.golesVisitante AS long)),
             SUM(CAST(p.golesLocal AS long)),
-            SUM(CASE
-                WHEN p.golesVisitante > p.golesLocal THEN 3L
-                WHEN p.golesVisitante = p.golesLocal THEN 1L
-                ELSE 0L
+            SUM(CASE 
+                WHEN p.golesVisitante > p.golesLocal THEN 3L 
+                WHEN p.golesVisitante = p.golesLocal THEN 1L 
+                ELSE 0L 
             END)
         )
         FROM Partido p
@@ -78,6 +77,7 @@ public interface PartidoRepository extends JpaRepository<Partido, Long> {
         GROUP BY p.equipo_visitante.id, p.equipo_visitante.nombre
     """)
     List<EstadisticasEquipo> getEstadisticasVisitante(
-            @Param("temporadaId") Long temporadaId,
-            @Param("estadoFinalizado") EstadoPartido estadoFinalizado);
+        @Param("temporadaId") Long temporadaId,
+        @Param("estadoFinalizado") EstadoPartido estadoFinalizado
+    );
 }
