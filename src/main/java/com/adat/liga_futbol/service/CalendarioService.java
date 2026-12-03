@@ -14,4 +14,8 @@ public class CalendarioService {
     }
 
     
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> 23727f6 (Comentarios consultas)
