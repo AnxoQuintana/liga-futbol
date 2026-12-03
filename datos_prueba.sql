@@ -45,30 +45,54 @@ INSERT INTO temporada_equipos (temporada_id, equipo_id) VALUES
 
 
 -- 7. JUGADORES (posicion: 0=Portero, 1=Defensa, 2=Centrocampista, 3=Delantero)
-INSERT INTO jugadores (id, nombre, apellidos, dorsal, fecha_nacimiento, nacionalidad, posicion, equipo_id) VALUES
+INSERT INTO jugadores (id, nombre, apellidos, dorsal, fecha_nacimiento, nacionalidad, posicion) VALUES
+-- Atlético Capital
+(1, 'Marcos', 'Ruiz', 1, '1996-03-12', 'España', 0),
+(2, 'Lucas', 'Fernández', 4, '1998-07-22', 'Argentina', 1),
+(3, 'Hugo', 'Navarro', 8, '2000-11-05', 'España', 2),
+(4, 'Mateo', 'Silva', 9, '1999-02-18', 'Uruguay', 3),
+-- Real Turia CF
+(5, 'Alejandro', 'Gómez', 13, '1995-09-30', 'España', 0),
+(6, 'Pablo', 'Ortega', 5, '1997-04-14', 'España', 1),
+(7, 'Nicolás', 'Castillo', 10, '2001-06-25', 'Colombia', 2),
+(8, 'Adrián', 'Morales', 11, '1998-12-03', 'España', 3),
+-- Deportivo Guadalquivir
+(9, 'Sergio', 'Delgado', 1, '1994-01-19', 'España', 0),
+(10, 'Daniel', 'Herrera', 3, '1999-08-11', 'Brasil', 1),
+(11, 'Iker', 'Soler', 6, '2002-05-09', 'España', 2),
+(12, 'Álvaro', 'Reyes', 7, '1997-10-27', 'España', 3),
+-- Celta Atlántico
+(13, 'Brais', 'Méndez', 1, '1996-11-15', 'España', 0),
+(14, 'Iago', 'Pérez', 2, '1998-03-29', 'España', 1),
+(15, 'Martín', 'Iglesias', 14, '2000-09-02', 'Portugal', 2),
+(16, 'Santi', 'Castro', 19, '2001-01-21', 'España', 3);
+
+
+-- 8. CONTRATOS (vincula jugadores con equipos)
+INSERT INTO contratos (id, fecha_inicio, fecha_fin, salario, equipo_id, jugador_id) VALUES
 -- Atlético Capital (equipo_id = 1)
-(1, 'Marcos', 'Ruiz', 1, '1996-03-12', 'España', 0, 1),
-(2, 'Lucas', 'Fernández', 4, '1998-07-22', 'Argentina', 1, 1),
-(3, 'Hugo', 'Navarro', 8, '2000-11-05', 'España', 2, 1),
-(4, 'Mateo', 'Silva', 9, '1999-02-18', 'Uruguay', 3, 1),
+(1, '2024-07-01', '2027-06-30', 1200000.0, 1, 1),
+(2, '2025-07-01', '2028-06-30', 1500000.0, 1, 2),
+(3, '2024-07-01', '2027-06-30', 1800000.0, 1, 3),
+(4, '2025-07-15', '2029-06-30', 2400000.0, 1, 4),
 -- Real Turia CF (equipo_id = 2)
-(5, 'Alejandro', 'Gómez', 13, '1995-09-30', 'España', 0, 2),
-(6, 'Pablo', 'Ortega', 5, '1997-04-14', 'España', 1, 2),
-(7, 'Nicolás', 'Castillo', 10, '2001-06-25', 'Colombia', 2, 2),
-(8, 'Adrián', 'Morales', 11, '1998-12-03', 'España', 3, 2),
+(5, '2023-07-01', '2026-06-30', 950000.0, 2, 5),
+(6, '2024-07-01', '2027-06-30', 1100000.0, 2, 6),
+(7, '2025-07-01', '2028-06-30', 1650000.0, 2, 7),
+(8, '2024-08-01', '2027-06-30', 1900000.0, 2, 8),
 -- Deportivo Guadalquivir (equipo_id = 3)
-(9, 'Sergio', 'Delgado', 1, '1994-01-19', 'España', 0, 3),
-(10, 'Daniel', 'Herrera', 3, '1999-08-11', 'Brasil', 1, 3),
-(11, 'Iker', 'Soler', 6, '2002-05-09', 'España', 2, 3),
-(12, 'Álvaro', 'Reyes', 7, '1997-10-27', 'España', 3, 3),
+(9, '2023-07-01', '2026-06-30', 850000.0, 3, 9),
+(10, '2024-07-01', '2027-06-30', 1050000.0, 3, 10),
+(11, '2025-07-01', '2028-06-30', 1150000.0, 3, 11),
+(12, '2024-07-10', '2027-06-30', 1450000.0, 3, 12),
 -- Celta Atlántico (equipo_id = 4)
-(13, 'Brais', 'Méndez', 1, '1996-11-15', 'España', 0, 4),
-(14, 'Iago', 'Pérez', 2, '1998-03-29', 'España', 1, 4),
-(15, 'Martín', 'Iglesias', 14, '2000-09-02', 'Portugal', 2, 4),
-(16, 'Santi', 'Castro', 19, '2001-01-21', 'España', 3, 4);
+(13, '2024-07-01', '2027-06-30', 900000.0, 4, 13),
+(14, '2025-07-01', '2028-06-30', 1000000.0, 4, 14),
+(15, '2024-07-01', '2026-06-30', 1250000.0, 4, 15),
+(16, '2025-07-01', '2029-06-30', 1550000.0, 4, 16);
 
 
--- 8. PARTIDOS (estado: 0=Programado, 1=En juego, 2=Finalizado, 3=Aplazado)
+-- 9. PARTIDOS (estado: 0=Programado, 1=En juego, 2=Finalizado, 3=Aplazado)
 INSERT INTO partidos (id, jornada, fecha_hora, estado, goles_local, goles_visitante, local_id, visitante_id, temporada_id) VALUES
 (1, 1, '2025-08-16 19:00:00', 2, 2, 1, 1, 2, 1),
 (2, 1, '2025-08-17 21:00:00', 2, 1, 1, 3, 4, 1),
@@ -76,7 +100,7 @@ INSERT INTO partidos (id, jornada, fecha_hora, estado, goles_local, goles_visita
 (4, 2, '2025-08-24 20:00:00', 0, NULL, NULL, 4, 1, 1);
 
 
--- 9. GOLES (coherentes con los resultados de los partidos finalizados)
+-- 10. GOLES (coherentes con los resultados de los partidos finalizados)
 INSERT INTO goles (id, minuto, penalti, propia_puerta, partido_id, equipo_id, goleador_id, asistente_id) VALUES
 -- Partido 1 (Atlético Capital 2 - 1 Real Turia CF)
 (1, 23, 0, 0, 1, 1, 4, 3),

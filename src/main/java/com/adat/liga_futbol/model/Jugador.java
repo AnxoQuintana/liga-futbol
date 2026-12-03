@@ -10,15 +10,9 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
-import jakarta.persistence.UniqueConstraint;
 
 @Entity
-@Table(
-    name = "jugadores",
-    uniqueConstraints = {
-        @UniqueConstraint(columnNames = { "equipo_id", "dorsal" })
-    }
-)
+@Table(name = "jugadores")
 public class Jugador {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
