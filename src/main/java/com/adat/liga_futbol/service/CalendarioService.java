@@ -26,14 +26,6 @@ public class CalendarioService {
         this.partidoRepository = partidoRepository;
     }
 
-<<<<<<< HEAD
-    
-<<<<<<< HEAD
-}
-=======
-}
->>>>>>> 23727f6 (Comentarios consultas)
-=======
     @Transactional
     public List<Partido> generarCalendarioTemporada4Equipos(Long temporadaId) {
         Temporada temporada = temporadaRepository.findById(temporadaId)
@@ -116,4 +108,3 @@ public class CalendarioService {
         return partido;
     }
 }
->>>>>>> 1e4c61c (CalendarioService + temporadaRepository + métodos para buscar partidos en temporada)
