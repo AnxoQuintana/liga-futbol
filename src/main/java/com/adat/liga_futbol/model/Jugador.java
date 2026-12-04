@@ -141,8 +141,7 @@ public class Jugador {
 
     @Override
     public String toString() {
-        return "Jugador [id=" + id + ", nombre=" + nombre + ", apellidos=" + apellidos + ", fechaNacimiento="
-                + fechaNacimiento + ", dorsal=" + dorsal + ", posicion=" + posicion + ", nacionalidad=" + nacionalidad
-                + "]";
+        return String.format("Jugador { id = %d, dorsal = %d, nombre = '%s %s', posicion = %s, nacionalidad = '%s', nacimiento = %s }",
+                id, dorsal, nombre, apellidos, posicion, nacionalidad, fechaNacimiento);
     }
 }

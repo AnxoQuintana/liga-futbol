@@ -74,6 +74,7 @@ public class Estadio {
 
     @Override
     public String toString() {
-        return "Estadio [id=" + id + ", nombre=" + nombre + ", ciudad=" + ciudad + ", capacidad=" + capacidad + "]";
+        return String.format("Estadio { id = %d, nombre = '%s', ciudad = '%s', capacidad = %,d }",
+                id, nombre, ciudad, capacidad);
     }
 }

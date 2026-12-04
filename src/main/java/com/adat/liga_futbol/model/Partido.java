@@ -136,7 +136,13 @@ public class Partido {
 
     @Override
     public String toString() {
-        return "Partido [id=" + id + ", jornada=" + jornada + ", fechaHora=" + fechaHora + ", golesLocal=" + golesLocal
-                + ", golesVisitante=" + golesVisitante + ", estado=" + estado + "]";
+        String local = (equipo_local != null) ? equipo_local.getNombre() : "Local";
+        String visitante = (equipo_visitante != null) ? equipo_visitante.getNombre() : "Visitante";
+        String marcador = (golesLocal != null && golesVisitante != null)
+                ? golesLocal + " - " + golesVisitante
+                : "vs";
+        
+        return String.format("Partido { id = %d, J%d, %s %s %s, fecha = %s, estado = %s}",
+                id, jornada, local, marcador, visitante, fechaHora, estado);
     }
 }

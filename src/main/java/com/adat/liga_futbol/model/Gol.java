@@ -117,7 +117,12 @@ public class Gol {
 
     @Override
     public String toString() {
-        return "Gol [id=" + id + ", minuto=" + minuto + ", dePenalti=" + dePenalti + ", enPropiaPuerta="
-                + enPropiaPuerta + "]";
+        String autor = (goleador != null) ? goleador.getNombre() + " " + goleador.getApellidos() : "Desconocido";
+        String pase = (asistente != null) ? asistente.getNombre() + " " + asistente.getApellidos() : "Sin asistencia";
+        String club = (equipo != null) ? equipo.getNombre() : "N/A";
+        String tipo = enPropiaPuerta ? " [PP]" : (dePenalti ? " [PEN]" : "");
+        
+        return String.format("Gol { id = %d, min = %d', goleador = '%s'%s, asistente = '%s', equipo = '%s' }",
+                id, minuto, autor, tipo, pase, club);
     }
 }

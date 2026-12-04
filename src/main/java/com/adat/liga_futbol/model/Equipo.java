@@ -155,7 +155,12 @@ public class Equipo {
 
     @Override
     public String toString() {
-        return "Equipo [id=" + id + ", nombre=" + nombre + ", ciudad=" + ciudad + ", anioFundacion=" + anioFundacion
-                + ", escudoURL=" + escudoURL + "]";
+        String nomEstadio = (estadio != null) ? estadio.getNombre() : "Sin estadio";
+        String nomEntrenador = (entrenador != null)
+                ? entrenador.getNombre() + " " + entrenador.getApellidos()
+                : "Sin entrenador";
+        
+        return String.format("Equipo { id = %d, nombre = '%s', ciudad = '%s', fundacion = %d, estadio = '%s', entrenador = '%s' }",
+                id, nombre, ciudad, anioFundacion, nomEstadio, nomEntrenador);
     }
 }

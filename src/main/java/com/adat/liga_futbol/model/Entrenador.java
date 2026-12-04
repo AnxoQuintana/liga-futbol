@@ -72,7 +72,7 @@ public class Entrenador {
 
     @Override
     public String toString() {
-        return "Entrenador [id=" + id + ", nombre=" + nombre + ", apellidos=" + apellidos + ", licencia=" + licencia
-                + "]";
+        return String.format("Entrenador { id = %d, nombre = '%s %s', licencia = '%s' }",
+                id, nombre, apellidos, licencia);
     }
 }

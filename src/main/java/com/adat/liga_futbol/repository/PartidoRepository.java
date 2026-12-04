@@ -2,6 +2,7 @@ package com.adat.liga_futbol.repository;
 
 import java.util.List;
 
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -57,33 +58,67 @@ public interface PartidoRepository extends JpaRepository<Partido, Long> {
             @Param("estadoFinalizado") EstadoPartido estadoFinalizado);
 
     @Query("""
-        SELECT new com.adat.liga_futbol.dto.EstadisticasEquipo(
-            p.equipo_visitante.id,
-            p.equipo_visitante.nombre,
-            SUM(CASE WHEN p.golesVisitante > p.golesLocal THEN 1L ELSE 0L END),
-            SUM(CASE WHEN p.golesVisitante = p.golesLocal THEN 1L ELSE 0L END),
-            SUM(CASE WHEN p.golesVisitante < p.golesLocal THEN 1L ELSE 0L END),
-            SUM(CAST(p.golesVisitante AS long)),
-            SUM(CAST(p.golesLocal AS long)),
-            SUM(CASE 
-                WHEN p.golesVisitante > p.golesLocal THEN 3L 
-                WHEN p.golesVisitante = p.golesLocal THEN 1L 
-                ELSE 0L 
-            END)
-        )
-        FROM Partido p
-        WHERE p.temporada.id = :temporadaId
-          AND p.estado = :estadoFinalizado
-        GROUP BY p.equipo_visitante.id, p.equipo_visitante.nombre
-    """)
+                SELECT new com.adat.liga_futbol.dto.EstadisticasEquipo(
+                    p.equipo_visitante.id,
+                    p.equipo_visitante.nombre,
+                    SUM(CASE WHEN p.golesVisitante > p.golesLocal THEN 1L ELSE 0L END),
+                    SUM(CASE WHEN p.golesVisitante = p.golesLocal THEN 1L ELSE 0L END),
+                    SUM(CASE WHEN p.golesVisitante < p.golesLocal THEN 1L ELSE 0L END),
+                    SUM(CAST(p.golesVisitante AS long)),
+                    SUM(CAST(p.golesLocal AS long)),
+                    SUM(CASE
+                        WHEN p.golesVisitante > p.golesLocal THEN 3L
+                        WHEN p.golesVisitante = p.golesLocal THEN 1L
+                        ELSE 0L
+                    END)
+                )
+                FROM Partido p
+                WHERE p.temporada.id = :temporadaId
+                  AND p.estado = :estadoFinalizado
+                GROUP BY p.equipo_visitante.id, p.equipo_visitante.nombre
+            """)
     List<EstadisticasEquipo> getEstadisticasVisitante(
-        @Param("temporadaId") Long temporadaId,
-        @Param("estadoFinalizado") EstadoPartido estadoFinalizado
-    );
+            @Param("temporadaId") Long temporadaId,
+            @Param("estadoFinalizado") EstadoPartido estadoFinalizado);
 
     @Query("SELECT COUNT(p) > 0 FROM Partido p WHERE p.temporada.id = :temporadaId")
     boolean hayPartidosEnTemporada(@Param("temporadaId") Long temporadaId);
 
     @Query("SELECT p FROM Partido p WHERE p.temporada.id = :temporadaId ORDER BY p.jornada ASC, p.id ASC")
     List<Partido> findCalendarioPorTemporada(@Param("temporadaId") Long temporadaId);
+
+    // Mayores goleadas
+    @Query("""
+                SELECT p FROM Partido p
+                WHERE p.golesLocal IS NOT NULL AND p.golesVisitante IS NOT NULL
+                ORDER BY ABS(p.golesLocal - p.golesVisitante) DESC
+            """)
+    List<Partido> findMayoresGoleadas(Pageable pageable);
+
+    // Historial directo (Cara a cara) entre dos equipos en cualquier temporada
+    @Query("""
+                SELECT p FROM Partido p
+                JOIN FETCH p.temporada
+                WHERE p.estado = :estadoFinalizado
+                  AND ((p.equipo_local.id = :equipoA AND p.equipo_visitante.id = :equipoB)
+                    OR (p.equipo_local.id = :equipoB AND p.equipo_visitante.id = :equipoA))
+                ORDER BY p.fechaHora DESC
+            """)
+    List<Partido> findHistorialEnfrentamientos(
+            @Param("equipoA") Long equipoA,
+            @Param("equipoB") Long equipoB,
+            @Param("estadoFinalizado") EstadoPartido estadoFinalizado);
+
+    // Porterías a cero de un equipo en una temporada
+    @Query("""
+                SELECT COUNT(p) FROM Partido p
+                WHERE p.temporada.id = :temporadaId
+                  AND p.estado = :estadoFinalizado
+                  AND ((p.equipo_local.id = :equipoId AND p.golesVisitante = 0)
+                    OR (p.equipo_visitante.id = :equipoId AND p.golesLocal = 0))
+            """)
+    Long countPorteriasACero(
+            @Param("temporadaId") Long temporadaId,
+            @Param("equipoId") Long equipoId,
+            @Param("estadoFinalizado") EstadoPartido estadoFinalizado);
 }

@@ -36,11 +36,7 @@ public class Temporada {
     private Competicion competicion;
 
     @ManyToMany
-    @JoinTable(
-        name = "temporada_equipos",
-        joinColumns = @JoinColumn(name = "temporada_id", nullable = false),
-        inverseJoinColumns = @JoinColumn(name = "equipo_id", nullable = false)
-    )
+    @JoinTable(name = "temporada_equipos", joinColumns = @JoinColumn(name = "temporada_id", nullable = false), inverseJoinColumns = @JoinColumn(name = "equipo_id", nullable = false))
     private List<Equipo> equipos;
 
     @OneToMany(mappedBy = "temporada")
@@ -114,7 +110,9 @@ public class Temporada {
 
     @Override
     public String toString() {
-        return "Temporada [id=" + id + ", nombre=" + nombre + ", fechaInicio=" + fechaInicio + ", fechaFin=" + fechaFin
-                + "]";
+        String nomCompeticion = (competicion != null) ? competicion.getNombre() : "N/A";
+        
+        return String.format("Temporada { id = %d, nombre = '%s', competicion = '%s', periodo = %s a %s }",
+                id, nombre, nomCompeticion, fechaInicio, fechaFin);
     }
 }

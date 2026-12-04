@@ -85,7 +85,10 @@ public class Contrato {
 
     @Override
     public String toString() {
-        return "Contrato [id=" + id + ", fechaInicio=" + fechaInicio + ", fechaFin=" + fechaFin + ", salario=" + salario
-                + ", jugador=" + jugador + ", equipo=" + equipo + "]";
+        String nomJugador = (jugador != null) ? jugador.getNombre() + " " + jugador.getApellidos() : "N/A";
+        String nomEquipo = (equipo != null) ? equipo.getNombre() : "N/A";
+        
+        return String.format("Contrato { id = %d, jugador = '%s', equipo = '%s', vigencia = %s a %s, salario = %.2f € }",
+                id, nomJugador, nomEquipo, fechaInicio, fechaFin, salario != null ? salario : 0.0);
     }
 }

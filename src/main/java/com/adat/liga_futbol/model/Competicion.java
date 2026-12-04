@@ -16,7 +16,7 @@ public class Competicion {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    
+
     @Column(name = "nombre", unique = true, nullable = false)
     private String nombre;
 
@@ -63,6 +63,6 @@ public class Competicion {
 
     @Override
     public String toString() {
-        return "Competicion [id=" + id + ", nombre=" + nombre + ", pais=" + pais + "]";
+        return String.format("Competicion { id = %d, nombre = '%s', pais = '%s' }", id, nombre, pais);
     }
 }
